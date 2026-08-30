@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es" class="locked">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gabriela &amp; David — Nos casamos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide-static/0.383.0/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --cream:#FBF6EA;
+    --cream-2:#F3E9D2;
+    --paper:#FDFAF2;
+    --line:#E4D3AC;
+    --line-2:#D9C7A3;
+    --gold:#B8935A;
+    --gold-2:#C9A465;
+    --gold-3:#A87C3F;
+    --brown:#3B2A20;
+    --brown-2:#5C4A3A;
+    --brown-3:#6B5B48;
+    --taupe:#8C7A5B;
+    --wine:#5E262B;
+    --wine-2:#7C3A3F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html.locked, body.locked{
+    overflow:hidden;
+    height:100%;
+  }
+  body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Playfair Display',serif;
+    overflow-x:hidden;
+  }
+  .font-display{font-family:'Cormorant Garamond',serif;}
+  .font-script{font-family:'Parisienne',cursive;}
+  .font-body{font-family:'Playfair Display',serif;}
+
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  .icon{display:inline-block;vertical-align:middle;}
+  .icon svg{display:block;}
+
+  .paper-texture{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(184,147,90,0.06) 0, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(110,44,52,0.05) 0, transparent 40%);
+  }
+
+  /* ---------------- Envelope Intro ---------------- */
+  #envelope-intro{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:0 24px;text-align:center;
+    background:radial-gradient(circle at 50% 20%, #FCF6E9 0%, #F1E1BE 100%);
+    transition:opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+  }
+  #envelope-intro.opened{opacity:0;pointer-events:none;transform:translateY(-24px);}
+
+  .eyebrow{font-family:'Playfair Display',serif;letter-spacing:0.4em;text-transform:uppercase;font-size:11px;color:var(--taupe);margin:0 0 12px;}
+  #envelope-intro h1{
+    font-family:'Parisienne',cursive;font-size:56px;color:var(--brown-2);margin:0 0 30px;line-height:1.1;
+  }
+  #envelope-intro h1 .amp{color:var(--gold);}
+
+  .envelope{
+    position:relative;width:220px;height:150px;cursor:pointer;
+    border:none;background:transparent;padding:0;perspective:800px;
+  }
+  .envelope-back{
+    position:absolute;inset:0;
+    background:linear-gradient(155deg,#EFE0BC,#E2CFA0);
+    border-radius:6px;
+    box-shadow:0 16px 30px -14px rgba(90,65,40,0.5);
+  }
+  .envelope-front-left,.envelope-front-right{
+    position:absolute;bottom:0;width:50%;height:100px;
+    background:linear-gradient(160deg,#F6ECD3,#E8D4A8);
+  }
+  .envelope-front-left{left:0;clip-path:polygon(0 0,100% 100%,0 100%);border-bottom-left-radius:6px;}
+  .envelope-front-right{right:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:6px;}
+  .envelope-flap{
+    position:absolute;top:0;left:0;width:100%;height:90px;
+    background:linear-gradient(200deg,#F1E1BE,#DCC088);
+    clip-path:polygon(0 0,100% 0,50% 92%);
+    transform-origin:top center;transform:rotateX(0deg);
+    transition:transform 0.9s cubic-bezier(0.65,0,0.35,1);
+    z-index:3;border-radius:6px 6px 0 0;
+  }
+  .envelope.opening .envelope-flap{transform:rotateX(180deg);}
+  .seal{
+    position:absolute;top:58px;left:50%;transform:translate(-50%,-50%);
+    width:46px;height:46px;border-radius:9999px;
+    background:radial-gradient(circle at 35% 30%, var(--wine-2), var(--wine) 75%);
+    display:flex;align-items:center;justify-content:center;z-index:4;
+    box-shadow:0 4px 10px rgba(60,20,20,0.45), inset 0 1px 2px rgba(255,255,255,0.25);
+    transition:transform 0.5s ease, opacity 0.5s ease;color:#F3ECDD;
+  }
+  .envelope.opening .seal{transform:translate(-50%,-50%) scale(0.4) rotate(25deg);opacity:0;}
+
+  .open-hint{font-family:'Playfair Display',serif;font-size:13px;color:var(--taupe);margin-top:32px;animation:pulseSlow 2.4s ease-in-out infinite;}
+
+  .pass{
+    margin-top:34px;padding:16px 30px;border:1px dashed var(--gold);border-radius:10px;
+    background:rgba(253,250,242,0.7);text-align:center;
+  }
+  .pass .p-label{font-family:'Playfair Display',serif;letter-spacing:0.3em;text-transform:uppercase;font-size:10px;color:var(--taupe);margin:0 0 4px;}
+  .pass .p-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown);margin:0;}
+  .pass .p-seats{font-family:'Playfair Display',serif;font-size:12px;color:var(--taupe);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px;}
+
+  /* ---------------- Seal mini / dividers ---------------- */
+  .seal-mini{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:9999px;
+    background:linear-gradient(155deg, var(--wine-2), var(--wine));
+    color:#F3ECDD;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.25), 0 2px 6px rgba(60,30,20,0.35);
+    flex-shrink:0;
+  }
+  .seal-divider{display:flex;align-items:center;gap:16px;margin:8px 0;}
+  .seal-divider .line{height:1px;flex:1;}
+  .seal-divider .line.l{background:linear-gradient(to right, transparent, rgba(184,147,90,0.7), rgba(184,147,90,0.7));}
+  .seal-divider .line.r{background:linear-gradient(to left, transparent, rgba(184,147,90,0.7), rgba(184,147,90,0.7));}
+
+  .section-label{font-family:'Playfair Display',serif;letter-spacing:0.35em;text-transform:uppercase;font-size:11px;color:var(--taupe);text-align:center;margin:0 0 8px;}
+  .section-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:34px;color:var(--brown);text-align:center;margin:0 0 24px;}
+
+  /* ---------------- Hero ---------------- */
+  header.hero{position:relative;height:92vh;min-height:560px;width:100%;overflow:hidden;}
+  header.hero img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;}
+  header.hero .overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(42,29,20,0.5), rgba(42,29,20,0.25), rgba(42,29,20,0.7));}
+  .music-toggle{
+    position:relative;z-index:10;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin:28px auto 0;padding:10px 22px;border-radius:9999px;
+    background:rgba(251,246,234,0.14);backdrop-filter:blur(6px);
+    border:1px solid rgba(251,246,234,0.55);color:var(--cream);
+    cursor:pointer;transition:background 0.2s, transform 0.2s;
+    max-width:calc(100vw - 48px);
+    text-align:center;
+  }
+  .music-toggle:hover{background:rgba(251,246,234,0.26);transform:translateY(-1px);}
+  .music-toggle .music-toggle-icon{flex-shrink:0;display:flex;}
+  .music-toggle .music-toggle-text{
+    font-family:'Playfair Display',serif;font-size:12.5px;letter-spacing:0.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-align:center;
+  }
+  .hero-content{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:64px;text-align:center;}
+  .hero-content .date{font-size:11px;letter-spacing:0.4em;text-transform:uppercase;color:rgba(243,236,221,0.9);margin:0 0 12px;}
+  .hero-content h1{font-family:'Parisienne',cursive;font-size:68px;color:var(--cream);line-height:1;margin:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.15));}
+  .hero-content .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#D9C7A3;margin:4px 0;}
+  .bounce{margin-top:40px;color:rgba(243,236,221,0.8);animation:bounceSlow 2.2s ease-in-out infinite;}
+  @media(max-width:480px){
+    .hero-content h1{font-size:48px;}
+    #envelope-intro h1{font-size:42px;}
+    .section-title{font-size:26px;}
+    .invite-names{font-size:28px;}
+  }
+
+  main{position:relative;}
+
+  /* ---------------- Invitation card ---------------- */
+  .invite-wrap{position:relative;z-index:10;padding:0 20px;margin-top:-56px;}
+  .invite-card{
+    max-width:520px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+    border-radius:4px;box-shadow:0 18px 40px -18px rgba(90,65,40,0.35), 0 2px 10px rgba(90,65,40,0.08);
+    padding:40px 28px;text-align:center;
+  }
+  .invite-card .seal-mini{margin:0 auto 20px;}
+  .invite-blessing{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--brown-3);margin:0 0 24px;line-height:1.6;}
+  .invite-names{font-family:'Parisienne',cursive;font-size:36px;color:var(--brown);margin:0 0 4px;}
+  .invite-names .amp{color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:normal;font-size:22px;vertical-align:middle;}
+  .invite-date{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--brown);margin:16px 0 4px;}
+  .invite-place{font-size:13px;color:var(--taupe);margin:0;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+  /* ---------------- Quote ---------------- */
+  .quote-section{position:relative;z-index:10;padding:56px 24px 8px;text-align:center;}
+  .quote-card{max-width:480px;margin:0 auto;}
+  .quote-card .seal-mini{margin:0 auto 18px;}
+  .quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.6;color:var(--brown-2);margin:0 0 12px;}
+  .quote-ref{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--taupe);margin:0;}
+
+  /* ---------------- Countdown ---------------- */
+  .countdown-section{position:relative;z-index:10;padding:64px 24px;text-align:center;}
+  .countdown-boxes{display:flex;align-items:center;justify-content:center;gap:14px;max-width:420px;margin:0 auto;flex-wrap:wrap;}
+  .flip-box{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:72px;height:82px;background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;box-shadow:0 6px 14px -8px rgba(90,65,40,0.3);
+  }
+  .flip-box .v{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--brown);}
+  .flip-box .l{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--taupe);margin-top:4px;}
+
+  /* ---------------- Gallery ---------------- */
+  .gallery-section{position:relative;z-index:10;padding:24px 24px 64px;}
+  .gallery-grid{display:grid;grid-template-columns:1fr;gap:28px;max-width:460px;margin:0 auto;}
+  @media(min-width:640px){.gallery-grid{max-width:760px;grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:960px){.gallery-grid{max-width:1040px;grid-template-columns:repeat(3,1fr);}}
+  .polaroid{background:#fff;padding:10px 10px 4px;box-shadow:0 10px 22px -12px rgba(60,40,20,0.45);transition:transform 0.3s ease;cursor:pointer;}
+  .polaroid:nth-child(odd){transform:rotate(-3deg);}
+  .polaroid:nth-child(even){transform:rotate(3deg);}
+  .polaroid:hover{transform:rotate(0deg) scale(1.03);}
+  .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+  .polaroid figcaption{font-family:'Parisienne',cursive;font-size:18px;text-align:center;color:var(--brown-2);padding-top:8px;}
+
+  /* ---------------- Events ---------------- */
+  .events-section{position:relative;z-index:10;padding:64px 24px;background:rgba(243,233,210,0.5);}
+  .events-grid{display:grid;gap:24px;max-width:700px;margin:0 auto;}
+  @media(min-width:640px){.events-grid{grid-template-columns:1fr 1fr;}}
+  .event-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .event-card .seal-mini{margin-bottom:16px;}
+  .event-card .e-label{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--taupe);margin:0 0 4px;}
+  .event-card h3{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--brown);margin:0 0 4px;}
+  .event-card .e-time{font-size:13px;color:var(--brown-3);display:flex;align-items:center;gap:6px;justify-content:center;margin:0 0 2px;}
+  .event-card .e-addr{font-family:'Jost',sans-serif;font-size:13px;color:var(--brown-3);margin:0 0 20px;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0.01em;}
+
+  /* ---------------- Details ---------------- */
+  .details-section{position:relative;z-index:10;padding:64px 24px;background:rgba(243,233,210,0.5);}
+  .details-grid{display:grid;gap:20px;max-width:700px;margin:0 auto;}
+  @media(min-width:640px){.details-grid{grid-template-columns:1fr 1fr;}}
+  .detail-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .detail-card .seal-mini{align-self:center;margin-bottom:12px;}
+  .detail-card h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown);margin:0 0 4px;}
+  .detail-card p{font-size:13px;color:var(--brown-3);margin:0 0 12px;}
+  .bank-box{border-radius:12px;background:var(--cream);border:1px solid var(--line);padding:12px 16px;text-align:center;font-size:13px;color:var(--brown-2);width:100%;font-family:'Jost',sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0.02em;}
+  .bank-box p:first-child{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--brown-3);}
+  .bank-box p{margin:2px 0;}
+  .bank-box .alias-row{display:grid;grid-template-columns:22px 1fr 22px;align-items:center;gap:8px;padding-top:0px;width:100%;}
+  .bank-box .alias-row span{grid-column:2;text-align:center;}
+  .bank-box .alias-row .copy-btn{grid-column:3;justify-self:start;}
+  .copy-btn{background:none;border:none;color:var(--taupe);cursor:pointer;padding:0;display:flex;}
+  .copy-btn:hover{color:var(--brown);}
+  .lodging-list{display:flex;flex-direction:column;gap:8px;width:100%;}
+
+  /* ---------------- Buttons ---------------- */
+  .btn-gold{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 34px;border-radius:9999px;
+    background:linear-gradient(135deg, var(--gold-2), var(--gold-3));
+    color:var(--cream);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;
+    box-shadow:0 10px 22px -10px rgba(168,124,63,0.65);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;border:none;cursor:pointer;
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(168,124,63,0.75);}
+  .btn-gold:disabled{opacity:0.55;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn-outline{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 22px;border-radius:9999px;border:1px solid var(--gold);color:var(--brown-2);
+    font-size:13px;letter-spacing:0.05em;background:transparent;
+    transition:background 0.25s ease,color 0.25s ease;cursor:pointer;width:100%;
+  }
+  .btn-outline:hover{background:var(--gold);color:var(--cream);}
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+  /* ---------------- RSVP CTA ---------------- */
+  .rsvp-cta{position:relative;z-index:10;padding:80px 24px;text-align:center;background:rgba(243,233,210,0.5);}
+  .rsvp-cta .seal-mini{margin:0 auto 20px;}
+  .rsvp-cta p.sub{font-size:14px;color:var(--brown-3);max-width:320px;margin:0 auto 28px;}
+
+  footer{position:relative;z-index:10;padding:40px 0;text-align:center;}
+  footer .fname{font-family:'Parisienne',cursive;font-size:30px;color:var(--gold);margin:0;}
+  footer .fdate{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--taupe);margin-top:8px;}
+
+  /* ---------------- RSVP Modal ---------------- */
+  #rsvp-modal{
+    position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+    background:rgba(42,29,20,0.6);backdrop-filter:blur(4px);padding:16px;
+  }
+  #rsvp-modal.open{display:flex;}
+  .modal-panel{
+    position:relative;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;
+    background:var(--cream);border-radius:20px;border:1px solid var(--line);
+    box-shadow:0 25px 50px -12px rgba(0,0,0,0.4);padding:32px;
+    animation:modalUp 0.35s ease-out;
+  }
+  @media(max-width:640px){.modal-panel{border-radius:24px 24px 0 0;position:fixed;bottom:0;left:0;right:0;max-width:none;}}
+  .modal-close{position:absolute;top:16px;right:16px;color:var(--taupe);background:none;border:none;cursor:pointer;display:flex;}
+  .modal-close:hover{color:var(--brown);}
+  .modal-eyebrow{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--taupe);text-align:center;margin:0 0 4px;}
+  .modal-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--brown);text-align:center;margin:0 0 24px;}
+  form{display:flex;flex-direction:column;gap:16px;text-align:center;}
+  .field label{font-size:12px;text-transform:uppercase;letter-spacing:0.03em;color:var(--taupe);display:block;margin-bottom:6px;text-align:center;}
+  .input-field{
+    width:100%;border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;
+    font-family:'Playfair Display',serif;font-size:14px;background:#FEFCF6;color:var(--brown);
+    text-align:center;
+  }
+  .input-field::placeholder{color:#B8A484;}
+  textarea.input-field{resize:none;}
+  .attend-toggle{display:flex;gap:12px;}
+  .attend-btn{
+    flex:1;border-radius:9999px;padding:10px 0;font-size:13px;text-align:center;cursor:pointer;
+    border:1px solid var(--line-2);color:var(--brown-2);background:transparent;transition:all 0.2s;
+  }
+  .attend-btn.active{background:var(--brown-2);border-color:var(--brown-2);color:var(--cream);}
+  .attend-btn:not(.active):hover{border-color:var(--gold);}
+  .rsvp-thanks{padding:32px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;}
+  .rsvp-thanks .seal-mini{width:56px;height:56px;}
+  .rsvp-thanks h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--brown);margin:0;}
+  .rsvp-thanks p{font-size:14px;color:var(--brown-3);max-width:280px;margin:0;}
+  .rsvp-thanks-actions{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center;margin-top:4px;}
+  .link-btn{background:none;border:none;color:var(--taupe);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px;}
+  .link-btn:hover{color:var(--brown);}
+
+  @keyframes modalUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bounceSlow{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+  @keyframes pulseSlow{0%,100%{opacity:0.6;}50%{opacity:1;}}
+
+  /* ---------------- Site-wide music toggle (top-left) ---------------- */
+  #site-music-wrap{
+    position:fixed;top:18px;left:18px;z-index:40;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    opacity:0;pointer-events:none;transition:opacity 0.3s ease;
+  }
+  #site-music-wrap.visible{opacity:1;pointer-events:auto;}
+  #site-music-toggle{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:9999px;
+    background:linear-gradient(155deg, var(--wine-2), var(--wine));
+    color:#F3ECDD;border:1px solid rgba(251,246,234,0.55);
+    box-shadow:0 6px 16px -6px rgba(60,30,20,0.5);
+    cursor:pointer;transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #site-music-toggle:hover{transform:translateY(-1px) scale(1.04);}
+  #site-music-toggle.playing{animation:musicPulse 1.6s ease-in-out infinite;}
+  #site-music-toggle:disabled{opacity:0.5 !important;cursor:default;pointer-events:none;}
+  @keyframes musicPulse{0%,100%{box-shadow:0 6px 16px -6px rgba(60,30,20,0.5);}50%{box-shadow:0 6px 20px -4px rgba(184,147,90,0.75);}}
+  #site-music-label{
+    font-family:'Playfair Display',serif;font-size:10.5px;letter-spacing:0.02em;
+    color:var(--brown-2);background:rgba(253,250,242,0.85);backdrop-filter:blur(4px);
+    padding:3px 9px;border-radius:9999px;border:1px solid var(--line);
+    white-space:nowrap;box-shadow:0 2px 8px -4px rgba(90,65,40,0.3);
+  }
+
+  /* ---------------- Lightbox gallery ---------------- */
+  #lightbox{
+    position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
+    background:rgba(20,14,10,0.92);
+  }
+  #lightbox.open{display:flex;}
+  .lightbox-close{
+    position:absolute;top:18px;right:18px;color:var(--cream);background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.4);border-radius:9999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:3;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,0.28);}
+  .lightbox-nav{
+    position:absolute;top:50%;transform:translateY(-50%);color:var(--cream);background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.4);border-radius:9999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:2;
+  }
+  .lightbox-nav:hover{background:rgba(255,255,255,0.28);}
+  .lightbox-prev{left:14px;}
+  .lightbox-next{right:14px;}
+  .lightbox-track-wrap{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;}
+  .lightbox-track{display:flex;height:100%;width:100%;transition:transform 0.35s ease;touch-action:pan-y;}
+  .lightbox-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
+  .lightbox-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;}
+  .lightbox-counter{
+    position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.85);
+    font-family:'Playfair Display',serif;font-size:12px;letter-spacing:0.1em;z-index:2;
+  }
+  @media(max-width:480px){
+    .lightbox-close, .lightbox-nav{width:38px;height:38px;}
+    .lightbox-close{top:12px;right:12px;}
+    .lightbox-prev{left:8px;}
+    .lightbox-next{right:8px;}
+    .lightbox-slide{padding:8px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body class="locked">
+
+  <!-- ============= ENVELOPE INTRO ============= -->
+  <div id="envelope-intro">
+    <div class="paper-texture"></div>
+    <p class="eyebrow" style="position:relative;z-index:1;">¡Nos casamos!</p>
+    <h1 style="position:relative;z-index:1;">Gabriela <span class="amp">&amp;</span> David</h1>
+    <button type="button" id="envelope-btn" class="envelope" aria-label="Abrir invitación" style="position:relative;z-index:1;">
+      <span class="envelope-back"></span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-front-left"></span>
+      <span class="envelope-front-right"></span>
+      <span class="seal"><i data-lucide="heart" style="width:18px;height:18px;" fill="#F3ECDD"></i></span>
+    </button>
+    <p class="open-hint" style="position:relative;z-index:1;">Toca el sello para ver más detalles</p>
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Reproducir música" aria-pressed="false" style="position:relative;z-index:1;color:var(--brown-2);border-color:var(--gold);background:rgba(253,250,242,0.7);">
+      <span class="music-toggle-icon"><i data-lucide="volume-x" style="width:16px;height:16px;"></i></span>
+      <span class="music-toggle-text">Toca aquí para disfrutar la música</span>
+    </button>
+    
+    <div class="pass" style="position:relative;z-index:1;display:none;">
+      <p class="p-label">Reservado para</p>
+      <p class="p-name" id="guest-name-pass">Invitado especial</p>
+      <p class="p-seats"><i data-lucide="users" style="width:13px;height:13px;"></i> <span id="guest-seats-pass">2</span></p>
+    </div>
+  </div>
+
+  <!-- ============= SITE-WIDE MUSIC TOGGLE ============= -->
+  <div id="site-music-wrap">
+    <button type="button" id="site-music-toggle" aria-label="Reproducir música" aria-pressed="false">
+      <i data-lucide="headphones" style="width:18px;height:18px;"></i>
+    </button>
+    <span id="site-music-label">Activa la música</span>
+  </div>
+
+  <!-- ============= HERO ============= -->
+  <header class="hero">
+    <img src="IMG_3021.JPG.jpeg" alt="" />
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <p class="date" id="hero-date"></p>
+      <h1>Gabriela</h1>
+      <div class="amp">&amp;</div>
+      <h1>David</h1>
+      <div class="bounce"><i data-lucide="chevron-down" style="width:22px;height:22px;"></i></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="paper-texture" style="opacity:0.35;"></div>
+
+    <!-- ============= INVITATION CARD ============= -->
+    <section class="invite-wrap">
+      <div class="invite-card">
+        <span class="seal-mini"><i data-lucide="flower-2" style="width:16px;height:16px;"></i></span>
+        <p class="invite-blessing">Con la bendición de Dios y de nuestras familias,<br />les invitamos a celebrar el inicio de nuestra nueva vida juntos</p>
+        <h2 class="invite-names">Gabriela <span class="amp">&amp;</span> David</h2>
+
+        <div class="seal-divider">
+          <span class="line l"></span>
+          <span class="seal-mini" style="width:26px;height:26px;"><i data-lucide="flower-2" style="width:12px;height:12px;"></i></span>
+          <span class="line r"></span>
+        </div>
+
+        <p class="invite-date" id="invite-date"></p>
+        <p class="invite-place"><i data-lucide="map-pin" style="width:13px;height:13px;"></i>La Cascada</p>
+      </div>
+    </section>
+
+    <!-- ============= COUNTDOWN ============= -->
+    <section class="countdown-section">
+      <p class="section-label">Falta poco</p>
+      <h2 class="section-title">Cuenta regresiva</h2>
+      <div class="countdown-boxes">
+        <div class="flip-box"><span class="v" id="cd-d">00</span><span class="l">Días</span></div>
+        <div class="flip-box"><span class="v" id="cd-h">00</span><span class="l">Horas</span></div>
+        <div class="flip-box"><span class="v" id="cd-m">00</span><span class="l">Min</span></div>
+        <div class="flip-box"><span class="v" id="cd-s">00</span><span class="l">Seg</span></div>
+      </div>
+    </section>
+
+    <!-- ============= GALLERY ============= -->
+    <section class="gallery-section">
+      <p class="section-label">Momentos</p>
+      <h2 class="section-title">Galería</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <figure class="polaroid" data-index="0">
+          <img src="IMG_3019.JPG.jpeg" alt="El sí" loading="lazy" />
+        </figure>
+        <figure class="polaroid" data-index="1">
+          <img src="IMG_3020.JPG.jpeg" alt="Juntos" loading="lazy" />
+        </figure>
+        <figure class="polaroid" data-index="2">
+          <img src="IMG_3022.JPG.jpeg" alt="Celebrando" loading="lazy" />
+        </figure>
+        
+      </div>
+
+      <div class="quote-card" style="margin-top:40px;text-align:center;">
+        <span class="seal-mini"><i data-lucide="book-heart" style="width:16px;height:16px;"></i></span>
+        <p class="quote-text">«Mejor son dos que uno, porque obtienen más fruto de su trabajo. Si uno de ellos cae, el otro lo levanta. Un cordón de tres dobleces no se rompe fácilmente.»</p>
+        <p class="quote-ref">Eclesiastés 4:9-12</p>
+      </div>
+    </section>
+
+    <!-- ============= EVENTS ============= -->
+    <section class="events-section">
+      <p class="section-label">Dónde y cuándo</p>
+      <h2 class="section-title">Ubicación &amp; eventos</h2>
+      <div class="events-grid">
+        <div class="event-card">
+          <span class="seal-mini"><i data-lucide="sparkles" style="width:16px;height:16px;"></i></span>
+          <p class="e-label">Ceremonia Religiosa</p>
+          <h3>La Cascada</h3>
+          <p class="e-time"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20:00 hs</p>
+          <p class="e-addr">Coronel Boveda 9078, Asunción</p>
+          <a class="btn-outline" href="https://maps.app.goo.gl/2DfeqG94DtQhvfbk9" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="map-pin" style="width:15px;height:15px;"></i> Ver mapa
+          </a>
+        </div>
+        <div class="event-card">
+          <span class="seal-mini"><i data-lucide="party-popper" style="width:16px;height:16px;"></i></span>
+          <p class="e-label">Recepción</p>
+          <h3>La Cascada</h3>
+          <p class="e-time"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20:00 hs</p>
+          <p class="e-addr">Coronel Boveda 9078, Asunción</p>
+          <a class="btn-outline" href="https://maps.app.goo.gl/2DfeqG94DtQhvfbk9" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="map-pin" style="width:15px;height:15px;"></i> Ver mapa
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= DETAILS ============= -->
+    <section class="details-section">
+      <p class="section-label">Para tener en cuenta</p>
+      <h2 class="section-title">Detalles del evento</h2>
+      <div class="details-grid">
+
+        <div class="detail-card">
+          <span class="seal-mini"><i data-lucide="gift" style="width:15px;height:15px;"></i></span>
+          <h3>Mesa de regalos</h3>
+          <p>La heladera, la plancha y la licuadora ya las tenemos!
+Sólo necesitamos esponsors para la luna de miel</p>
+          <button type="button" class="btn-outline" id="show-bank-btn" style="max-width:220px;">
+            <i data-lucide="landmark" style="width:15px;height:15px;"></i> Toca aquí para ver los datos
+          </button>
+          <div class="bank-box" id="bank-box" style="display:none;margin-top:12px;">
+            <p>Banco Familar</p>
+            <p>SCHOLZ PEREIRA, GABRIELA DE JESUS</p>
+            <p>Cta: 0-2518840</p>
+            <div class="alias-row">
+              <span>Alias: 4884280</span>
+              <button type="button" class="copy-btn" id="copy-alias-btn" aria-label="Copiar alias">
+                <i data-lucide="copy" style="width:14px;height:14px;" id="copy-icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <span class="seal-mini"><i data-lucide="bed-double" style="width:15px;height:15px;"></i></span>
+          <h3 style="margin-bottom:12px;">Comparte las fotos del gran día!!</h3>
+          <div class="lodging-list">
+            <a class="btn-outline" href="https://drive.google.com/drive/folders/1MOsduhS_uABkqYgoQKFFfVOf8AjeY8fW?usp=drive_link" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;padding:8px 0;">
+              <i data-lucide="images" style="width:13px;height:13px;"></i> Álbum compartido
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============= RSVP CTA ============= -->
+    <section class="rsvp-cta">
+      <span class="seal-mini"><i data-lucide="heart" style="width:16px;height:16px;"></i></span>
+      <h2 class="section-title">Confirma tu asistencia</h2>
+      <p class="sub">Por que tu presencia es lo mas importante, ayudanos confirmando tu asistencia!</p>
+      <button type="button" class="btn-gold" id="open-rsvp-btn">Confirmar asistencia</button>
+    </section>
+
+    <footer>
+      <p class="fname">Gabriela &amp; David</p>
+      <p class="fdate" id="footer-date"></p>
+    </footer>
+  </main>
+
+  <!-- ============= RSVP MODAL ============= -->
+  <div id="rsvp-modal">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+
+      <div id="rsvp-form-view">
+        <p class="modal-eyebrow">Confirmación de asistencia</p>
+        <h3 class="modal-title">Nos encantaría contar contigo</h3>
+        <form id="rsvp-form">
+          <div class="field">
+            <label for="rsvp-name">Nombre completo</label>
+            <input type="text" id="rsvp-name" class="input-field" required placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label>¿Asistirás?</label>
+            <div class="attend-toggle">
+              <button type="button" class="attend-btn active" data-value="si">Sí, ahí estaré</button>
+              <button type="button" class="attend-btn" data-value="no">No podré ir</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rsvp-message">Mensaje de felicitaciones</label>
+            <textarea id="rsvp-message" class="input-field" rows="3" placeholder="Escribe unas palabras para los novios…"></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="margin-top:8px;">Enviar confirmación</button>
+        </form>
+      </div>
+
+      <div id="rsvp-thanks-view" class="rsvp-thanks" style="display:none;">
+        <span class="seal-mini"><i data-lucide="check" style="width:24px;height:24px;"></i></span>
+        <h3 id="thanks-title">¡Gracias!</h3>
+        <p id="thanks-message"></p>
+        <div class="rsvp-thanks-actions">
+          <button type="button" class="btn-outline" id="thanks-close-btn" style="width:auto;padding:10px 26px;">Cerrar</button>
+          <button type="button" class="link-btn" id="thanks-reset-btn">¿Te equivocaste? Enviar otra respuesta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============= LIGHTBOX GALLERY ============= -->
+  <div id="lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar galería">
+      <i data-lucide="x" style="width:20px;height:20px;"></i>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Anterior">
+      <i data-lucide="chevron-left" style="width:22px;height:22px;"></i>
+    </button>
+    <div class="lightbox-track-wrap">
+      <div class="lightbox-track" id="lightbox-track"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Siguiente">
+      <i data-lucide="chevron-right" style="width:22px;height:22px;"></i>
+    </button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+<script>
+(function(){
+  /* Forzar que la página siempre arranque desde arriba */
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  window.scrollTo(0,0);
+
+  /* ---------------- Email config (Formspree) ----------------
+     1) Creá una cuenta gratis en https://formspree.io
+     2) Hacé "New Form" y copiá el endpoint que te dan
+        (algo como https://formspree.io/f/xyzabcde)
+     3) Pegalo abajo, reemplazando el texto de ejemplo.
+  ------------------------------------------------------------- */
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdenwnbl';
+
+  /* ---------------- Guest from query params ---------------- */
+  function getGuest(){
+    try{
+      var params = new URLSearchParams(window.location.search);
+      var name = params.get('invitado');
+      var seats = params.get('pases');
+      return {
+        name: name ? decodeURIComponent(name) : 'Invitado especial',
+        seats: seats ? (parseInt(seats,10) || 1) : 2
+      };
+    }catch(e){
+      return {name:'Invitado especial', seats:2};
+    }
+  }
+  var guest = getGuest();
+  document.getElementById('guest-name-pass').textContent = guest.name;
+  document.getElementById('guest-seats-pass').textContent = guest.seats + ' ' + (guest.seats === 1 ? 'persona' : 'personas');
+
+  /* ---------------- Dates ---------------- */
+  var WEDDING_DATE = new Date('2026-10-10T20:00:00');
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function fmt(opts){
+    var day = WEDDING_DATE.getDate();
+    var month = MESES[WEDDING_DATE.getMonth()];
+    var year = WEDDING_DATE.getFullYear();
+    var base = day + ' de ' + month + ' del ' + year;
+    return opts && opts.weekday ? (DIAS[WEDDING_DATE.getDay()] + ', ' + base) : base;
+  }
+  document.getElementById('hero-date').textContent = fmt();
+  document.getElementById('invite-date').textContent = fmt({weekday:'long'});
+  document.getElementById('footer-date').textContent = fmt();
+
+  /* ---------------- Countdown ---------------- */
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tickCountdown(){
+    var diff = WEDDING_DATE.getTime() - Date.now();
+    var d=0,h=0,m=0,s=0;
+    if(diff > 0){
+      d = Math.floor(diff/(1000*60*60*24));
+      h = Math.floor((diff/(1000*60*60)) % 24);
+      m = Math.floor((diff/(1000*60)) % 60);
+      s = Math.floor((diff/1000) % 60);
+    }
+    document.getElementById('cd-d').textContent = pad(d);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  /* ---------------- Envelope open ---------------- */
+  var envelopeBtn = document.getElementById('envelope-btn');
+  var envelopeIntro = document.getElementById('envelope-intro');
+  var siteMusicWrap = document.getElementById('site-music-wrap');
+  var siteMusicBtn = document.getElementById('site-music-toggle');
+  var siteMusicLabel = document.getElementById('site-music-label');
+  var opened = false, opening = false;
+  envelopeBtn.addEventListener('click', function(){
+    if(opening || opened) return;
+    opening = true;
+    envelopeBtn.classList.add('opening');
+    window.setTimeout(function(){
+      opened = true;
+      envelopeIntro.classList.add('opened');
+      document.body.classList.remove('locked');
+      document.documentElement.classList.remove('locked');
+      if(siteMusicWrap) siteMusicWrap.classList.add('visible');
+    }, 1000);
+  });
+
+  /* ---------------- Music toggle ----------------
+     Compatible con navegadores viejos y nuevos, desktop y mobile:
+     - Usa el objeto Audio nativo (soportado desde IE9 / iOS 3 en adelante).
+     - HTMLMediaElement.play() puede no devolver una Promise en navegadores
+       muy viejos; se comprueba antes de usar .then()/.catch().
+     - En iOS, "playsinline" evita que el audio abra el reproductor a
+       pantalla completa.
+     - Si el navegador no soporta Audio, o no configuraste un archivo de
+       música, el botón se oculta en vez de romperse.
+
+     IMPORTANTE: pegá abajo la URL de TU PROPIO archivo .mp3 (alojado por
+     vos, por ejemplo en tu propio hosting o en un servicio como GitHub o
+     un bucket propio). No podemos usar el archivo de audio de otro sitio
+     web, ya que no nos pertenece.
+  --------------------------------------------------------------- */
+  var MUSIC_SRC = 'perfect.mp3'; // <-- Poné acá la URL de tu propio mp3
+
+  var musicBtn = document.getElementById('music-toggle');
+  var musicIconWrap = musicBtn ? musicBtn.querySelector('.music-toggle-icon') : null;
+  var musicTextWrap = musicBtn ? musicBtn.querySelector('.music-toggle-text') : null;
+  var audioSupported = (typeof window.Audio === 'function');
+  var audio = null;
+  var playing = false;
+
+  var TEXT_INVITE = 'Toca aquí para disfrutar la música';
+  var TEXT_PLAYING = 'Sonando… toca para pausar';
+  var TEXT_PAUSED = 'Toca para volver a escuchar';
+  var TEXT_UNAVAILABLE = 'Música no disponible';
+
+  function setButtonState(isPlaying, unavailable){
+    if(!musicBtn) return;
+    if(unavailable){
+      musicBtn.setAttribute('aria-pressed', 'false');
+      musicBtn.setAttribute('aria-label', 'Música no disponible');
+      if(musicTextWrap) musicTextWrap.textContent = TEXT_UNAVAILABLE;
+      if(musicIconWrap) musicIconWrap.innerHTML = '<i data-lucide="volume-x" style="width:16px;height:16px;"></i>';
+      musicBtn.style.opacity = '0.55';
+      musicBtn.style.cursor = 'default';
+      if(siteMusicBtn){
+        siteMusicBtn.disabled = true;
+        siteMusicBtn.classList.remove('playing');
+        siteMusicBtn.setAttribute('aria-pressed', 'false');
+        siteMusicBtn.setAttribute('aria-label', 'Música no disponible');
+      }
+      if(siteMusicLabel) siteMusicLabel.textContent = 'Música no disponible';
+      if(window.lucide) lucide.createIcons();
+      return;
+    }
+    musicBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', isPlaying ? 'Pausar música' : 'Reproducir música');
+    if(musicIconWrap){
+      musicIconWrap.innerHTML = isPlaying
+        ? '<i data-lucide="volume-2" style="width:16px;height:16px;"></i>'
+        : '<i data-lucide="volume-x" style="width:16px;height:16px;"></i>';
+    }
+    if(musicTextWrap){
+      musicTextWrap.textContent = isPlaying ? TEXT_PLAYING : (playing === false && audio && audio.currentTime > 0 ? TEXT_PAUSED : TEXT_INVITE);
+    }
+    if(siteMusicBtn){
+      siteMusicBtn.disabled = false;
+      siteMusicBtn.classList.toggle('playing', isPlaying);
+      siteMusicBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      siteMusicBtn.setAttribute('aria-label', isPlaying ? 'Pausar música' : 'Reproducir música');
+    }
+    if(siteMusicLabel){
+      siteMusicLabel.textContent = isPlaying ? 'Desactiva la música' : 'Activa la música';
+    }
+    if(window.lucide) lucide.createIcons();
+  }
+
+  if(!audioSupported || !MUSIC_SRC){
+    /* Sin soporte de audio o sin canción configurada todavía: dejamos el
+       botón visible (para que se vea que existe) pero marcado como no
+       disponible hasta que se configure MUSIC_SRC. */
+    setButtonState(false, true);
+  } else {
+    audio = new Audio();
+    audio.src = MUSIC_SRC;
+    audio.loop = true;
+    audio.preload = 'auto';
+    try{ audio.setAttribute('playsinline',''); }catch(e){}
+    try{ audio.setAttribute('webkit-playsinline',''); }catch(e){}
+
+    function pauseMusic(){
+      try{ audio.pause(); }catch(e){}
+      playing = false;
+      setButtonState(false, false);
+    }
+
+    function playMusic(){
+      var result;
+      try{
+        result = audio.play();
+      }catch(e){
+        /* Navegadores antiguos pueden lanzar de forma síncrona */
+        playing = false;
+        setButtonState(false, false);
+        return;
+      }
+      if(result && typeof result.then === 'function'){
+        /* Navegadores modernos: play() devuelve una Promise */
+        result.then(function(){
+          playing = true;
+          setButtonState(true, false);
+        }).catch(function(){
+          /* Autoplay bloqueado u otro error: dejamos el botón como "pausado" */
+          playing = false;
+          setButtonState(false, false);
+        });
+      } else {
+        /* Navegadores viejos sin Promise en play() */
+        playing = true;
+        setButtonState(true, false);
+      }
+    }
+
+    musicBtn.addEventListener('click', function(){
+      if(playing){ pauseMusic(); } else { playMusic(); }
+    });
+    if(siteMusicBtn){
+      siteMusicBtn.addEventListener('click', function(){
+        if(playing){ pauseMusic(); } else { playMusic(); }
+      });
+    }
+
+    /* Si el archivo falla en cargar, marcamos el botón como no disponible
+       en vez de dejarlo roto. */
+    audio.addEventListener('error', function(){
+      setButtonState(false, true);
+    });
+
+    /* Sincronizamos SIEMPRE el estado del botón con lo que realmente hace
+       el audio, sin importar quién lo pausó (el usuario, el sistema
+       operativo por una llamada entrante, otra app tomando el audio,
+       etc.). Esto evita que el botón quede "diciendo" que está sonando
+       cuando en realidad el audio ya se detuvo. */
+    audio.addEventListener('play', function(){
+      playing = true;
+      setButtonState(true, false);
+    });
+    audio.addEventListener('pause', function(){
+      playing = false;
+      setButtonState(false, false);
+    });
+
+    /* Cortamos la música si la persona sale de la pestaña, minimiza el
+       navegador, bloquea la pantalla del celular o cierra/recarga la
+       página. No la volvemos a reproducir automáticamente al volver,
+       porque los navegadores no permiten reanudar audio sin una nueva
+       interacción del usuario (y es más predecible para la persona). */
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ pauseMusic(); }
+    });
+    window.addEventListener('pagehide', function(){
+      try{ audio.pause(); }catch(e){}
+    });
+    window.addEventListener('blur', function(){ pauseMusic(); });
+
+    setButtonState(false, false);
+  }
+
+  /* ---------------- Show bank details ---------------- */
+  var showBankBtn = document.getElementById('show-bank-btn');
+  var bankBox = document.getElementById('bank-box');
+  if(showBankBtn && bankBox){
+    showBankBtn.addEventListener('click', function(){
+      var isHidden = bankBox.style.display === 'none';
+      bankBox.style.display = isHidden ? 'block' : 'none';
+      showBankBtn.innerHTML = isHidden
+        ? '<i data-lucide="eye-off" style="width:15px;height:15px;"></i> Ocultar datos'
+        : '<i data-lucide="landmark" style="width:15px;height:15px;"></i> Toca aquí para ver los datos';
+      if(window.lucide) lucide.createIcons();
+    });
+  }
+
+  /* ---------------- Copy alias ---------------- */
+  var copyBtn = document.getElementById('copy-alias-btn');
+  copyBtn.addEventListener('click', function(){
+    var text = 'sofia.sergio.boda';
+    function done(){
+      copyBtn.innerHTML = '<i data-lucide="copy-check" style="width:14px;height:14px;"></i>';
+      if(window.lucide) lucide.createIcons();
+      setTimeout(function(){
+        copyBtn.innerHTML = '<i data-lucide="copy" style="width:14px;height:14px;"></i>';
+        if(window.lucide) lucide.createIcons();
+      }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){});
+    } else {
+      /* Fallback para navegadores viejos sin Clipboard API */
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }catch(e){}
+    }
+  });
+
+  /* ---------------- Lightbox gallery ---------------- */
+  var galleryGrid = document.getElementById('gallery-grid');
+  var galleryImgs = Array.prototype.slice.call(galleryGrid.querySelectorAll('img')).map(function(img){ return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' }; });
+  var lightbox = document.getElementById('lightbox');
+  var lightboxTrack = document.getElementById('lightbox-track');
+  var lightboxCounter = document.getElementById('lightbox-counter');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lightboxPrev = document.getElementById('lightbox-prev');
+  var lightboxNext = document.getElementById('lightbox-next');
+  var currentIndex = 0;
+  var lightboxSavedScrollY = 0;
+
+  galleryImgs.forEach(function(item){
+    var slide = document.createElement('div');
+    slide.className = 'lightbox-slide';
+    var img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.alt;
+    slide.appendChild(img);
+    lightboxTrack.appendChild(slide);
+  });
+
+  function updateLightbox(animate){
+    lightboxTrack.style.transition = animate === false ? 'none' : '';
+    lightboxTrack.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+    lightboxCounter.textContent = (currentIndex + 1) + ' / ' + galleryImgs.length;
+  }
+
+  function openLightbox(index){
+    currentIndex = index;
+    updateLightbox(false);
+    /* Guardamos la posición de scroll actual y bloqueamos el body con
+       position:fixed en vez de solo overflow:hidden, para que al cerrar
+       la galería la página vuelva exactamente adonde estaba (y no salte
+       al inicio, que era el bug reportado). */
+    lightboxSavedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + lightboxSavedScrollY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, lightboxSavedScrollY);
+  }
+  function nextSlide(){ currentIndex = (currentIndex + 1) % galleryImgs.length; updateLightbox(); }
+  function prevSlide(){ currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length; updateLightbox(); }
+
+  galleryGrid.querySelectorAll('.polaroid').forEach(function(fig){
+    fig.addEventListener('click', function(){
+      openLightbox(parseInt(fig.getAttribute('data-index'), 10) || 0);
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxNext.addEventListener('click', nextSlide);
+  lightboxPrev.addEventListener('click', prevSlide);
+  /* Cerramos la galería al tocar en cualquier parte fuera de la foto
+     (fondo oscuro, espacio alrededor de la imagen, etc.), sin necesidad
+     de acertarle exactamente a la X. Los botones de cerrar/anterior/
+     siguiente ya tienen su propio manejador arriba, así que los
+     excluimos para que no disparen un cierre duplicado. */
+  lightbox.addEventListener('click', function(e){
+    if(e.target.tagName === 'IMG') return;
+    if(e.target.closest('.lightbox-close, .lightbox-nav')) return;
+    closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+  });
+
+  /* Swipe support */
+  var touchStartX = null;
+  var touchDeltaX = 0;
+  lightboxTrack.addEventListener('touchstart', function(e){
+    touchStartX = e.touches[0].clientX;
+    touchDeltaX = 0;
+  }, {passive:true});
+  lightboxTrack.addEventListener('touchmove', function(e){
+    if(touchStartX === null) return;
+    touchDeltaX = e.touches[0].clientX - touchStartX;
+  }, {passive:true});
+  lightboxTrack.addEventListener('touchend', function(){
+    if(touchStartX === null) return;
+    if(Math.abs(touchDeltaX) > 50){
+      if(touchDeltaX < 0){ nextSlide(); } else { prevSlide(); }
+    }
+    touchStartX = null;
+    touchDeltaX = 0;
+  });
+
+  /* ---------------- RSVP modal ---------------- */
+  var modal = document.getElementById('rsvp-modal');
+  var openBtn = document.getElementById('open-rsvp-btn');
+  var closeBtn = document.getElementById('modal-close-btn');
+  var thanksCloseBtn = document.getElementById('thanks-close-btn');
+  var thanksResetBtn = document.getElementById('thanks-reset-btn');
+  var formView = document.getElementById('rsvp-form-view');
+  var thanksView = document.getElementById('rsvp-thanks-view');
+  var form = document.getElementById('rsvp-form');
+  var nameInput = document.getElementById('rsvp-name');
+  var messageInput = document.getElementById('rsvp-message');
+  var attendButtons = document.querySelectorAll('.attend-btn');
+  var attending = 'si';
+
+  /* Guardamos la confirmación solo en memoria (no en localStorage), para
+     que bloquee el reenvío mientras la persona sigue en la página, pero
+     si recarga el navegador (F5 / vuelve a abrir el link) el formulario
+     esté disponible de nuevo. Esto evita el bug de que, tras "reiniciar",
+     siguiera diciendo que ya se había enviado. */
+  var submittedRsvp = null;
+
+  function getSavedRsvp(){ return submittedRsvp; }
+  function saveRsvp(data){ submittedRsvp = data; }
+  function clearSavedRsvp(){ submittedRsvp = null; }
+
+  function openModal(){
+    modal.classList.add('open');
+    var saved = getSavedRsvp();
+    if(saved){
+      /* Ya envió una confirmación antes: mostramos el resumen en vez del
+         formulario, para que no pueda volver a enviar sin querer. */
+      formView.style.display = 'none';
+      thanksView.style.display = 'flex';
+      renderThanks(saved.name, saved.attending, false);
+      updateMainButton();
+    } else {
+      formView.style.display = 'block';
+      thanksView.style.display = 'none';
+      form.reset();
+      attending = 'si';
+      attendButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.value === 'si'); });
+      nameInput.placeholder = guest.name || 'Tu nombre';
+      setTimeout(function(){ nameInput.focus(); }, 100);
+    }
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+
+  function updateMainButton(){
+    var saved = getSavedRsvp();
+    if(saved){
+      openBtn.textContent = 'Ya confirmaste tu asistencia';
+    } else {
+      openBtn.textContent = 'Confirmar asistencia';
+    }
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  thanksCloseBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+
+  thanksResetBtn.addEventListener('click', function(){
+    clearSavedRsvp();
+    updateMainButton();
+    formView.style.display = 'block';
+    thanksView.style.display = 'none';
+    form.reset();
+    attending = 'si';
+    attendButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.value === 'si'); });
+    nameInput.placeholder = guest.name || 'Tu nombre';
+    setTimeout(function(){ nameInput.focus(); }, 100);
+  });
+
+  attendButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      attending = btn.dataset.value;
+      attendButtons.forEach(function(b){ b.classList.toggle('active', b === btn); });
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fullName = nameInput.value.trim();
+    if(!fullName) return;
+
+    var message = messageInput.value.trim();
+    var attendingText = attending === 'si' ? 'Sí, asistirá' : 'No podrá asistir';
+
+    /* Mostramos el agradecimiento de inmediato (envío "optimista") en vez
+       de esperar la respuesta del servidor: así el invitado no ve la
+       pantalla de carga varios segundos. El envío real a Formspree sigue
+       ocurriendo en segundo plano. */
+    finishSubmit(fullName, attending);
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new URLSearchParams({
+        Nombre: fullName,
+        Asistencia: attendingText,
+        Mensaje: message || '(sin mensaje)',
+        _subject: 'Nueva confirmación RSVP - Boda Gabriela & David'
+      })
+    }).catch(function(){
+      /* Si falla el envío en segundo plano no interrumpimos al invitado;
+         revisá el endpoint de Formspree si notás que no te llegan los
+         correos. */
+    });
+  });
+
+  function finishSubmit(fullName, attendingValue){
+    saveRsvp({ name: fullName, attending: attendingValue });
+    updateMainButton();
+    renderThanks(fullName, attendingValue, true);
+    formView.style.display = 'none';
+    thanksView.style.display = 'flex';
+  }
+
+  function renderThanks(fullName, attendingValue, justSubmitted){
+    var firstName = fullName.split(' ')[0];
+    document.getElementById('thanks-title').textContent = justSubmitted ? ('¡Gracias, ' + firstName + '!') : ('Hola de nuevo, ' + firstName + '!');
+    var base = attendingValue === 'si'
+      ? 'Tu confirmación fue enviada. Contamos los días para celebrar junto a ti.'
+      : 'Lamentamos que no puedas acompañarnos, gracias por avisarnos.';
+    document.getElementById('thanks-message').textContent = justSubmitted ? base : ('Ya habías confirmado tu asistencia. ' + base);
+  }
+
+  /* Al cargar la página, si ya había una confirmación guardada, lo
+     reflejamos en el botón principal. */
+  updateMainButton();
+
+  /* ---------------- Icons ---------------- */
+  if(window.lucide) lucide.createIcons();
+})();
+</script>
+</body>
+</html>
